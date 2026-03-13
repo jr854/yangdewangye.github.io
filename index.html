@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍭 多巴胺快乐星球 · 杨佳瑞的个人主页</title>
+  <style>
+    /* 全局多巴胺快乐重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffe9b0 0%, #ffd5e5 50%, #c2f0d6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', '幼圆', 'Yuanti SC', sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* 主容器 — 糖果色网格 */
+    .grid-container {
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+      margin: 0 auto;
+    }
+
+    /* 所有卡片共享的可爱基因 */
+    .card {
+      border-radius: 40px 20px 40px 20px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 18px 25px -8px rgba(255, 140, 200, 0.5), 0 8px 0 0 #ffe3a8 inset, 0 -4px 0 0 #d0bbff inset;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(2px);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .card:hover {
+      transform: translateY(-6px) rotate(0.5deg);
+      box-shadow: 0 25px 30px -6px #ffa5d2, 0 8px 0 0 #ffecc2 inset;
+    }
+
+    /* 不同卡片的多巴胺配色 */
+    .header-card {
+      background-color: #ffdda9;
+      background-image: radial-gradient(circle at 30% 40%, #ffe38f 8px, transparent 8px), 
+                        radial-gradient(circle at 80% 70%, #ffb3c6 12px, transparent 12px);
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .intro-card {
+      background-color: #b8e8fc;
+      grid-column: 1 / -1;
+    }
+
+    .strengths-card {
+      background-color: #fbc490;
+    }
+
+    .hobbies-card {
+      background-color: #ffb3d9;
+    }
+
+    /* 新增加难忘的经历卡片 */
+    .experience-card {
+      background-color: #c0e3b5;  /* 清新的浅绿色 */
+      grid-column: 1 / -1;        /* 横跨两列 */
+    }
+
+    /* 头像区 — 超大可可爱爱 */
+    .avatar {
+      font-size: 5.5rem;
+      background: #ffffffd6;
+      width: 130px;
+      height: 130px;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 0 #ffadc9, 0 0 0 5px #fff9e6;
+      transform: rotate(-2deg);
+      transition: 0.2s;
+      line-height: 1;
+    }
+
+    .avatar:hover {
+      transform: rotate(2deg) scale(1.02);
+      background: #fff2c9;
+    }
+
+    /* 头部文字区域 */
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #b2406c;
+      text-shadow: 4px 4px 0 #ffdb8a, 6px 6px 0 #ffffffb3;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+
+    .school-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .school-info p {
+      background: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ba2d7a;
+      box-shadow: 0 6px 0 #ff98b9, 0 2px 15px #ffe600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .school-info span {
+      font-size: 1.7rem;
+    }
+
+    /* 卡片标题 — 又闪又圆 */
+    .card-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.6rem 1.4rem 0.6rem 1rem;
+      border-radius: 60px 20px 60px 20px;
+      width: fit-content;
+      border: 3px solid white;
+      color: #a63b5e;
+      box-shadow: 0 4px 0 #ffbcd6;
+    }
+
+    .card-title span {
+      font-size: 2.5rem;
+    }
+
+    /* 标题旁边的小提示 */
+    .hint {
+      font-size: 1.2rem;
+      background: #fff3bf;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      margin-left: 1rem;
+      border: 2px solid white;
+      box-shadow: 0 4px 0 #ffb28b;
+      color: #a15577;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 个人介绍文字 */
+    .intro-text {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 1.5rem 2rem;
+      border-radius: 30px 15px 30px 15px;
+      color: #154e63;
+      font-weight: 600;
+      box-shadow: inset 0 -3px 0 #b2d9f0, 0 10px 15px #e1f0b5;
+      border: 3px solid #fff8dd;
+    }
+
+    .intro-text::before {
+      content: "✧˖°📣✧˖°";
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+
+    /* 优势&喜好&经历的标签列表 */
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .tag-list li {
+      background: #fffdf5;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px 20px 50px 20px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #be3880;
+      box-shadow: 0 7px 0 #ffb3aa, 0 4px 15px #fcee9f;
+      border: 2px solid white;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* 只有经历标签才有点击手型和悬停效果 */
+    .tag-list li.exp-trigger {
+      cursor: pointer;
+    }
+
+    .tag-list li.exp-trigger:hover {
+      background: #fff2bb;
+      transform: scale(1.02) rotate(-1deg);
+      box-shadow: 0 9px 0 #ff9bbd;
+    }
+
+    /* 普通标签（优势/喜好）没有点击效果，但保留基本样式 */
+    .tag-list li:not(.exp-trigger) {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    /* 多巴胺小装饰：满版漂浮的点点 */
+    .grid-container::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 15% 30%, #fffcb3 6px, transparent 6px),
+                  radial-gradient(circle at 85% 70%, #ffa9d6 10px, transparent 10px),
+                  radial-gradient(circle at 50% 20%, #b7ffb7 14px, transparent 14px),
+                  radial-gradient(circle at 10% 80%, #c1cbff 8px, transparent 8px),
+                  radial-gradient(circle at 95% 45%, #ffcfaf 18px, transparent 18px);
+      background-size: 200px 200px;
+      background-repeat: repeat;
+      opacity: 0.25;
+      z-index: -1;
+    }
+
+    /* 卡片装饰 */
+    .strengths-card::after {
+      content: "⚡⚡⚡";
+      font-size: 2.2rem;
+      position: absolute;
+      bottom: 10px; right: 20px;
+      opacity: 0.3;
+      transform: rotate(10deg);
+      pointer-events: none;
+    }
+
+    .hobbies-card::after {
+      content: "🎵🎨🍰";
+      font-size: 2.5rem;
+      position: absolute;
+      top: 10px; left: 20px;
+      opacity: 0.3;
+      transform: rotate(-5deg);
+      pointer-events: none;
+    }
+
+    .experience-card::after {
+      content: "🌏🏕️";
+      font-size: 2.5rem;
+      position: absolute;
+      bottom: 10px; left: 20px;
+      opacity: 0.3;
+      transform: rotate(5deg);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 700px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .header-card {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+
+      .school-info {
+        justify-content: center;
+      }
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+        font-size: 4.5rem;
+      }
+
+      .card-title {
+        font-size: 1.9rem;
+        flex-wrap: wrap;
+      }
+
+      .hint {
+        margin-left: 0;
+        white-space: normal;
+      }
+    }
+
+    /* 名字装饰 */
+    .hero-text h1::after {
+      content: "✨🍬✨";
+      font-size: 2rem;
+      margin-left: 10px;
+      filter: drop-shadow(0 2px 2px gold);
+    }
+
+    /* 联系方式卡片 */
+    .contact-card {
+      background-color: #fed0bb;
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      font-size: 1.7rem;
+      font-weight: 600;
+      background: #fff2d7;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      border: 3px solid white;
+      box-shadow: 0 6px 0 #ffae9e;
+    }
+
+    .contact-row div {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #9c3e62;
+    }
+
+    .contact-row span {
+      font-size: 2rem;
+    }
+
+    /* 小趣事卡片 */
+    .footer-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #a03d5e;
+      background: #ffedb5;
+      padding: 0.8rem 1.5rem;
+      border-radius: 80px;
+      border: 3px solid white;
+      box-shadow: 0 6px 0 #ffb7c5;
+      letter-spacing: 1px;
+    }
+
+    .footer-note span {
+      display: inline-block;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-5px); }
+    }
+
+    /* ---------- 模态框样式 ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(255, 190, 200, 0.7);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #ffe7b9;
+      border-radius: 70px 30px 70px 30px;
+      padding: 2rem 2rem 2.2rem 2rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 25px 0 #ffb3c6, 0 35px 40px #ffa5d2;
+      border: 6px solid white;
+      position: relative;
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #b0456a;
+      cursor: pointer;
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #ff8cb0, 0 0 0 3px white;
+      transition: 0.1s;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      background: #ffe0b5;
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 8px 0 #ff7ca5;
+    }
+
+    .modal-photo {
+      margin: 1.5rem 0 1.2rem 0;
+    }
+
+    .modal-photo img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 40px 20px 40px 20px;
+      border: 5px solid white;
+      box-shadow: 0 12px 0 #feb0c2;
+    }
+
+    .modal-caption {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #9b2c5d;
+      background: rgba(255,255,255,0.6);
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      display: inline-block;
+      border: 3px solid white;
+    }
+
+    .photo-credit {
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      color: #c75a8a;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+
+    <!-- 头部卡片：姓名 + 学校 + 学院 + 职务 -->
+    <div class="card header-card">
+      <div class="avatar">
+        🦊
+      </div>
+      <div class="hero-text">
+        <h1>杨佳瑞</h1>
+        <div class="school-info">
+          <p><span>🏫</span> 武汉大学</p>
+          <p><span>🔬</span> 生命科学学院</p>
+          <p><span>🧪</span> 生物技术专业</p>
+        </div>
+        <div style="margin-top: 0.8rem; font-size: 1.3rem; background: #ffa5c8b3; padding: 0.4rem 1.8rem; border-radius: 50px; color: #4b1e36; display: inline-block; font-weight: 600; border: 2px solid white;">
+          ⭐ 生科院学生会秘书处主负责人 ⭐
+        </div>
+      </div>
+    </div>
+
+    <!-- 个人介绍卡片 -->
+    <div class="card intro-card">
+      <div class="card-title">
+        <span>📖✨</span> 关于杨佳瑞 · 个人介绍
+      </div>
+      <div class="intro-text">
+        嘿！我是佳瑞，一个热爱探索新鲜事物的多面手🔍。喜欢用镜头捕捉自然的美好，也时常冒出稀奇古怪的电子点子⚡。会的技能有点杂但都不深，主打一个“啥都能聊两句”～ 擅长假正经（狗头保命），但内心是个热烈的小太阳🌞。相信“枯木终会逢春”，永远对挑战充满渴望！目前是生科院学生会秘书处主负责人，努力在服务同学的同时也让自己发光✨。
+      </div>
+      <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end;">
+        <span style="background: #fbd5e8; border-radius: 50px; padding: 0.4rem 1.2rem; font-size: 1.2rem; border: 2px solid white;">📸 摄影眼</span>
+        <span style="background: #c9e4de; border-radius: 50px; padding: 0.4rem 1.2rem; font-size: 1.2rem; border: 2px solid white;">🌿 大自然迷</span>
+        <span style="background: #ffe1a8; border-radius: 50px; padding: 0.4rem 1.2rem; font-size: 1.2rem; border: 2px solid white;">🤪 假正经十级</span>
+      </div>
+    </div>
+
+    <!-- 个人优势卡片 (左) — 不再可点击 -->
+    <div class="card strengths-card">
+      <div class="card-title">
+        <span>💪🌈</span> 个人优势
+      </div>
+      <ul class="tag-list">
+        <li><span>💖</span> 大心脏</li>
+        <li><span>💡</span> 创意思考</li>
+        <li><span>👶</span> 摄影录制</li>
+        <li><span>🚀</span> 偏好挑战性工作</li>
+        <li><span>🗣️</span> 全年龄化沟通</li>
+        <li><span>🌱</span> 推文写作技能</li>
+      </ul>
+      <p style="margin-top: 1.4rem; background: rgba(255,255,240,0.7); border-radius: 30px; padding: 1rem; font-size: 1.2rem; border: 2px solid white;">
+        ⚡ 隐藏技能：妙趣横生／稳如泰山／挑战自我 ✨
+      </p>
+    </div>
+
+    <!-- 个人喜好卡片 (右) — 不再可点击 -->
+    <div class="card hobbies-card">
+      <div class="card-title">
+        <span>🎨🍰</span> 个人喜好
+      </div>
+      <ul class="tag-list">
+        <li><span>🥁</span> 架子鼓</li>
+        <li><span>🌇</span> 骑行</li>
+        <li><span>👏</span> 拍八虚</li>
+        <li><span>🍵</span> 阅读</li>
+        <li><span>🤝</span> 公益活动</li>
+        <li><span>✈️</span> 旅行</li>
+        <li><span>📷</span> 摄影</li>
+      </ul>
+      <div style="margin-top: 1.4rem; background: #fff4cf; border-radius: 20px 40px 20px 40px; padding: 0.9rem; font-weight: 600; color: #9f4576; border: 3px solid white; box-shadow: 0 4px 0 #ffacd4;">
+        🎵 欢迎约拍/约骑/约公益！
+      </div>
+    </div>
+
+    <!-- 新增：难忘的经历卡片 (横跨两列，标签可点击) -->
+    <div class="card experience-card" id="experienceCard">
+      <div class="card-title" style="display: flex; align-items: center; flex-wrap: wrap;">
+        <span>🌏📸</span> 难忘的经历
+        <span class="hint">✨ 点开标签有图有真相 ✨</span>
+      </div>
+      <ul class="tag-list">
+        <li class="exp-trigger" data-set="un"><span>🇺🇳</span> 联合国国际化视野培训</li>
+        <li class="exp-trigger" data-set="outdoor"><span>⛰️</span> 雪山户外探索</li>
+        <li class="exp-trigger" data-set="climb"><span>🏔️</span> 爱国主义登山活动</li>
+        <li class="exp-trigger" data-set="humanitarian"><span>🕊️</span> 国际人道主义关注</li>
+        <li class="exp-trigger" data-set="ceramic"><span>🏺</span> 景德镇陶瓷产业调研</li>
+        <li class="exp-trigger" data-set="parenttalk"><span>🗣️</span> 优秀毕业生代表</li>
+        <li class="exp-trigger" data-set="lancang"><span>🌾</span> 云南澜沧大歇场产业探索</li>
+        <li class="exp-trigger" data-set="forest"><span>🌳</span> 原始森林生物环境调研</li>
+        <li class="exp-trigger" data-set="lahu"><span>👥</span> 多民族文化交流-拉祜族</li>
+        <li class="exp-trigger" data-set="kids"><span>🧒</span> 公益社区生物知识传播</li>
+      </ul>
+      <p style="margin-top: 1.4rem; background: rgba(255,255,240,0.7); border-radius: 30px; padding: 1rem; font-size: 1.2rem; border: 2px solid white;">
+        📌 点击解锁每段经历背后的画面！
+      </p>
+    </div>
+
+    <!-- 联系方式卡片 -->
+    <div class="card contact-card">
+      <div class="card-title">
+        <span>📞💬</span> 找到佳瑞
+      </div>
+      <div class="contact-row">
+        <div><span>💚</span> 微信: 15335673999</div>
+        <div><span>🐧</span> QQ: 3682820379</div>
+      </div>
+      <div style="font-size: 1.3rem; background: #ffe7ba; padding: 0.4rem 2rem; border-radius: 40px; border: 2px solid white;">
+        📬 添加时请备注～
+      </div>
+    </div>
+
+    <!-- 学校小趣事卡片（含完整身份信息） -->
+    <div class="card" style="background: #c1e6cf; grid-column: 1/-1; padding: 1.2rem 2rem;">
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; justify-content: center;">
+        <span style="font-size: 2.5rem;">🏫🔬</span>
+        <span style="font-weight: 700; font-size: 1.5rem; color: #1f5e4b;">武汉大学 · 生命科学学院 · 生物技术专业 · 生科院学生会秘书处主负责人</span>
+      </div>
+    </div>
+
+    <!-- 底部小尾巴 -->
+    <div class="footer-note">
+      <span>⚡</span> 阿弥陀佛 <span>⚡</span>  🍭 平平淡淡才是真 🍭  <span>⚡</span>
+    </div>
+  </div>
+
+  <!-- ========= 模态框结构 ========= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <div class="close-btn" id="closeModalBtn">&times;</div>
+      <div class="modal-photo" id="modalPhoto">
+        <img src="" alt="经历照片" id="modalImg">
+      </div>
+      <div class="modal-caption" id="modalCaption"></div>
+      <div class="photo-credit">✨ 点击右上角✕返回 ✨</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- 每个难忘经历标签对应的照片信息 (已替换两个链接，其余为占位符) -----
+      const photoMap = {
+        un: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEFmo48OqrmCcTZYJmsqlNbC1u6oBx9aX3amzU1H.eXQYW6ysdSXhOl.Vpv14bcRKeUKkiTf8DyuXxA33jCvUAnw!/b&bo=QAZVCEAGVQgBNxA!&rf=viewer_4', desc: '联合国探索 · 全球视野', emoji: '🇺🇳' },
+        outdoor: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEFmo48OqrmCcTZYJmsqlNbCvv.sX1lYtnhtNKlwRSTaTLrlzqPsh9v5aDaUkvduQ7a8V.D.8g6UGy*kqbaJxg7Q!/b&bo=QAZVCEAGVQgBFzA!&rf=viewer_4', desc: '户外探险 · 直面风雪', emoji: '⛰️' },
+        climb: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEFmo48OqrmCcTZYJmsqlNbAzeIqFCh3TmASCOu3LumcHiyxqYjgl6kwAavJyrLnk7n9g18GQlAvuBBBpm3blluw!/b&bo=QAZVCEAGVQgBFzA!&rf=viewer_4', desc: '登山不停歇 · 云海之上', emoji: '🏔️' },
+        humanitarian: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEFmo48OqrmCcTZYJmsqlNbAHjDpJobomdTM7u71vTB7GXm0y*g7.mT2ceOMYPTjVm9TiaCOuKrmYrxa86fpDQEU!/b&bo=QAZVCEAGVQgBJwA!&rf=viewer_4', desc: '人道主义观察', emoji: '🕊️' },
+        ceramic: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEAJ3xxP2qT0f*Xb1IlW1nkIE55hJ7cTEo9q8OwoDU.B66xY3XO45uff23GCAwvKDBzGIX0iA4VB3QQo4m6H6JHA!/b&bo=VQhABlUIQAYBFzA!&rf=viewer_4', desc: '景德镇陶瓷产业调研', emoji: '🏺' },
+        parenttalk: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEAJ3xxP2qT0f*Xb1IlW1nkJBdSe6sHthP3i2QZtXfBjkPSzWv.31Uhjui6oEUPn5DgpFWUjxg5S.G9VKqhD.kVY!/b&bo=.AP6BfgD.gUBFzA!&rf=viewer_4', desc: '分享个人经验', emoji: '🗣️' },
+        lancang: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrEAJ3xxP2qT0f*Xb1IlW1nkKOp3iSSaL3wNdnlquFzvmX2xU0Ljdxv.79i2yTU8ofqMGPDphPKaWNITg6NiJsV5Q!/b&bo=XAk*BlwJPwYBByA!&rf=viewer_4', desc: '云南澜沧大歇场产业探索', emoji: '🌾' },
+        forest: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrENGo0Cmfk5VFtgJdKiq1fVWEXZmjaTsyqJ409ZGfDaAjOqobs7ioZxo3VMwuQM2QlwwwxzaQR6IwhEWik*yjc*I!/b&bo=QAZVCEAGVQgBNxA!&rf=viewer_4', desc: '原始森林无路开路', emoji: '🌳' },
+        lahu: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrENGo0Cmfk5VFtgJdKiq1fVWjqAuK8MdSolSvfL.m4yBs14**M7dQCfGTPCEkJ8n6I5MkAWNtR.K84JwTxFBSVlQ!/b&bo=gAcABYAHAAUBFzA!&rf=viewer_4', desc: '与拉祜族人 · 文化交流', emoji: '👥' },
+        kids: { url: 'http://photogzmaz.photo.store.qq.com/psc?/V53FTa5d3mYzDh1tozhO1KU3Or2ysQHX/TmEUgtj9EK6.7V8ajmQrENGo0Cmfk5VFtgJdKiq1fVXW.CFP.sqwDQbrpBW2x1xmBKWJ6k9MFsChQicRFh2FNkFaS139NLZ2.pBvQ4D.5a0!/b&bo=HAtABhwLQAYBFzA!&rf=viewer_4', desc: '给孩子们上课 · 纯真笑颜', emoji: '🧒' }
+      };
+
+      // 获取模态框元素
+      const overlay = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+      const closeBtn = document.getElementById('closeModalBtn');
+
+      // 关闭模态框函数
+      function closeModal() {
+        overlay.style.display = 'none';
+      }
+
+      // 打开模态框，设置图片和描述
+      function openModal(setKey) {
+        const info = photoMap[setKey];
+        if (!info) {
+          console.warn('没有对应的照片信息', setKey);
+          return;
+        }
+        // 使用您自己的图片链接
+        modalImg.src = info.url;
+        modalCaption.innerHTML = `${info.emoji} ${info.desc} ${info.emoji}`;
+        overlay.style.display = 'flex';
+      }
+
+      // 只为带有 exp-trigger 类的标签绑定点击事件（即“难忘的经历”里的标签）
+      const expTriggers = document.querySelectorAll('.exp-trigger');
+      expTriggers.forEach(trigger => {
+        trigger.addEventListener('click', function(e) {
+          const setKey = this.getAttribute('data-set');
+          openModal(setKey);
+        });
+      });
+
+      // 点击关闭按钮关闭模态框
+      closeBtn.addEventListener('click', closeModal);
+
+      // 点击遮罩层关闭
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          closeModal();
+        }
+      });
+
+      // 按 ESC 键关闭
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.style.display === 'flex') {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
